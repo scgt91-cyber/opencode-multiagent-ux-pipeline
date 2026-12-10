@@ -1,0 +1,46 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": { "baseURL": "http://localhost:11434/v1" },
+      "models": {
+        "qwen3.8-64k": {
+          "name": "Qwen3.8 27B (64K, visión+tools)",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 }
+        },
+        "qwen3-vl:30b": {
+          "name": "Qwen3-VL 30B (256K, visión+tools+thinking)",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 262144, "output": 8192 }
+        },
+        "inkling-2-mini:latest": {
+          "name": "Inkling 2 Mini (visión+tools+thinking)",
+          "tool_call": true,
+          "reasoning": true,
+          "modalities": { "input": ["text", "image"], "output": ["text"] },
+          "limit": { "context": 65536, "output": 8192 }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@latest"]
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp",
+        "disabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+.pipeline/
+.playwright-mcp/
+*.log
+*.err
+.env
+.env.*
+!.env.example
